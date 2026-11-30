@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'buat_laporan_mhs.dart';
-import 'detail_laporan.dart'; // Sesuaikan path jika berada di subfolder
+import 'detail_laporan.dart';
 import 'home_page.dart';
 import 'profil_page.dart';
 
@@ -20,7 +20,7 @@ class _RiwayatLaporanPageState extends State<RiwayatLaporanPage> {
         return (Colors.blue.shade700, Colors.blue.shade100);
       case "Selesai":
         return (Colors.green.shade700, Colors.green.shade100);
-       default:
+      default:
         return (Colors.amber.shade800, Colors.amber.shade100);
     }
   }
@@ -56,16 +56,19 @@ class _RiwayatLaporanPageState extends State<RiwayatLaporanPage> {
           // Filter Tab Atas (Semua, Diajukan, Diproses, Selesai)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-            child: Row(
-              children: [
-                _buildFilterButton("Semua"),
-                const SizedBox(width: 8),
-                 _buildFilterButton("Diajukan"),
-                const SizedBox(width: 8),
-                _buildFilterButton("Diproses"),
-                const SizedBox(width: 8),
-                _buildFilterButton("Selesai"),
-              ],
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  _buildFilterButton("Semua"),
+                  const SizedBox(width: 8),
+                  _buildFilterButton("Diajukan"),
+                  const SizedBox(width: 8),
+                  _buildFilterButton("Diproses"),
+                  const SizedBox(width: 8),
+                  _buildFilterButton("Selesai"),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -96,8 +99,6 @@ class _RiwayatLaporanPageState extends State<RiwayatLaporanPage> {
                   itemBuilder: (context, index) {
                     final item = filteredList[index];
                     final (textColor, bgColor) = _warnaStatus(item.status);
-                    final bool bisaBukaDetail =
-                        index == 0 || item.fasilitas == "AC Ruang 302";
 
                     return _buildReportItem(
                       title: item.fasilitas,
@@ -106,21 +107,20 @@ class _RiwayatLaporanPageState extends State<RiwayatLaporanPage> {
                       status: item.status,
                       statusColor: textColor,
                       statusBg: bgColor,
-                      onTap: bisaBukaDetail
-                          ? () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => DetailLaporanPage(
-                                    title: item.fasilitas,
-                                    location: item.lokasi,
-                                    date: item.waktu,
-                                    status: item.status,
-                                  ),
-                                ),
-                              );
-                            }
-                          : () {},
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => DetailLaporanPage(
+                              title: item.fasilitas,
+                              location: item.lokasi,
+                              date: item.waktu,
+                              status: item.status,
+                              description: item.deskripsi,
+                            ),
+                          ),
+                        );
+                      },
                     );
                   },
                 );

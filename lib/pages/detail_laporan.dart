@@ -5,6 +5,7 @@ class DetailLaporanPage extends StatelessWidget {
   final String location;
   final String date;
   final String status;
+  final String description;
 
   const DetailLaporanPage({
     super.key,
@@ -12,7 +13,32 @@ class DetailLaporanPage extends StatelessWidget {
     this.location = "Gedung FEBI",
     this.date = "12 Juni 2026",
     this.status = "Diajukan",
+    this.description = "AC tidak dingin dan mengeluarkan suara berisik",
   });
+
+  Color _badgeBgColor() {
+    switch (status.trim().toLowerCase()) {
+      case 'diproses':
+        return Colors.blue.shade100;
+      case 'selesai':
+        return Colors.green.shade100;
+      case 'diajukan':
+      default:
+        return Colors.amber.shade100;
+    }
+  }
+
+  Color _badgeTextColor() {
+    switch (status.trim().toLowerCase()) {
+      case 'diproses':
+        return Colors.blue.shade800;
+      case 'selesai':
+        return Colors.green.shade800;
+      case 'diajukan':
+      default:
+        return const Color.fromRGBO(255, 143, 0, 1);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,13 +108,13 @@ class DetailLaporanPage extends StatelessWidget {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.amber.shade100,
+                          color: _badgeBgColor(),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
                           status,
-                          style: const TextStyle(
-                            color: Color.fromRGBO(255, 143, 0, 1),
+                          style: TextStyle(
+                            color: _badgeTextColor(),
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
@@ -124,9 +150,9 @@ class DetailLaporanPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    "AC tidak dingin dan mengeluarkan suara berisik",
-                    style: TextStyle(
+                  Text(
+                    description,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Color(0xFF475569),
                       height: 1.5,
@@ -149,12 +175,12 @@ class DetailLaporanPage extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: Color(0xFF475569)),
+          Icon(icon, size: 20, color: const Color(0xFF475569)),
           const SizedBox(width: 8),
           Text(
             "$label: ",
             style: const TextStyle(
-              color:Color(0xFF475569),
+              color: Color(0xFF475569),
               fontSize: 14,
             ),
           ),
